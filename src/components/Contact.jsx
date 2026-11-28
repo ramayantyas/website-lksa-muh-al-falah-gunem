@@ -2,15 +2,17 @@ import Section from "./ui/Section";
 import SectionHeading from "./ui/SectionHeading";
 import Button from "./Button";
 import Icon from "./ui/Icon";
-import { contact, schedule } from "../data/site";
-
-const items = [
-  { icon: "mapPin", ...contact.address },
-  { icon: "whatsapp", ...contact.phone },
-  { icon: "mail", ...contact.email },
-];
+import { useContent } from "../context/ContentContext";
 
 export default function Contact() {
+  const { content } = useContent();
+  const { contact, schedule } = content;
+  const items = [
+    { icon: "mapPin", ...contact.address },
+    { icon: "whatsapp", ...contact.phone },
+    { icon: "mail", ...contact.email },
+  ];
+
   return (
     <Section id="contact" tone="mist">
       <SectionHeading
@@ -52,7 +54,7 @@ export default function Contact() {
             <ul className="mt-4 divide-y divide-slate-100">
               {schedule.map((row) => (
                 <li
-                  key={row.day}
+                  key={row.id || row.day}
                   className="flex items-center justify-between gap-3 py-2 text-sm"
                 >
                   <span className="text-slate-600">{row.day}</span>

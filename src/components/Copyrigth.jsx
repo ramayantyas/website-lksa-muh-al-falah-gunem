@@ -1,9 +1,13 @@
 import mark from "../assets/img/lksa-logo.png";
 import rays from "../assets/img/rays-logo.png";
 import Icon from "./ui/Icon";
-import { nav, contact } from "../data/site";
+import { nav } from "../data/site";
+import { useContent } from "../context/ContentContext";
 
 export default function Copyrigth() {
+  const { content } = useContent();
+  const { contact, footerDescription } = content;
+
   return (
     <footer className="bg-ink-800 text-white">
       <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
@@ -18,9 +22,7 @@ export default function Copyrigth() {
               </span>
             </div>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-brand-100">
-              Lembaga Kesejahteraan Sosial Anak berbasis pesantren di Gunem,
-              Rembang. Mendampingi anak yatim, piatu, dan dhuafa agar tumbuh
-              mandiri dan berakhlak mulia.
+              {footerDescription}
             </p>
           </div>
 

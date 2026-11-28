@@ -1,9 +1,12 @@
 import Section from "./ui/Section";
 import SectionHeading from "./ui/SectionHeading";
 import Icon from "./ui/Icon";
-import { testimonials } from "../data/site";
+import { useContent } from "../context/ContentContext";
 
 export default function Comment() {
+  const { content } = useContent();
+  const { testimonials } = content;
+
   return (
     <Section id="comment" tone="white">
       <SectionHeading
@@ -15,7 +18,7 @@ export default function Comment() {
       <div className="mx-auto grid max-w-3xl gap-5">
         {testimonials.map((item) => (
           <figure
-            key={item.name}
+            key={item.id || item.name}
             className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-mist p-7 sm:p-10"
           >
             <span

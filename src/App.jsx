@@ -1,27 +1,13 @@
-import Navbar from "./components/Navbar";
-import Home from "./components/Home";
-import About from "./components/About";
-import Capacity from "./components/Capacity";
-import Program from "./components/Program";
-import Documentation from "./components/Documentation";
-import Comment from "./components/Comment";
-import Contact from "./components/Contact";
-import Copyrigth from "./components/Copyrigth";
+import { Navigate, Route, Routes } from "react-router-dom";
+import PublicSite from "./pages/PublicSite";
+import AdminApp from "./pages/admin/AdminApp";
 
 export default function App() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <Home />
-        <About />
-        <Capacity />
-        <Program />
-        <Documentation />
-        <Comment />
-        <Contact />
-      </main>
-      <Copyrigth />
-    </>
+    <Routes>
+      <Route path="/" element={<PublicSite />} />
+      <Route path="/admin-lksa/*" element={<AdminApp />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }

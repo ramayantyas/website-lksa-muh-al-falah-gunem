@@ -2,9 +2,12 @@ import Section from "./ui/Section";
 import SectionHeading from "./ui/SectionHeading";
 import Reveal from "./ui/Reveal";
 import Icon from "./ui/Icon";
-import { programs } from "../data/site";
+import { useContent } from "../context/ContentContext";
 
 export default function Program() {
+  const { content } = useContent();
+  const { programs } = content;
+
   return (
     <Section id="program" tone="white">
       <SectionHeading
@@ -15,7 +18,7 @@ export default function Program() {
 
       <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
         {programs.map((item, index) => (
-          <Reveal key={item.title} delay={index * 70} className="h-full">
+          <Reveal key={item.id || item.title} delay={index * 70} className="h-full">
             <article className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift sm:p-7">
               <div className="flex items-start justify-between">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-500 group-hover:text-white">

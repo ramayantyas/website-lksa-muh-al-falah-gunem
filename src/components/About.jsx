@@ -2,13 +2,13 @@ import Section from "./ui/Section";
 import SectionHeading from "./ui/SectionHeading";
 import Reveal from "./ui/Reveal";
 import Icon from "./ui/Icon";
-import { profile, visi, misi, tujuan, pengurus } from "../data/site";
+import { useContent } from "../context/ContentContext";
 
 function NumberedList({ items }) {
   return (
     <ol className="mt-5 space-y-4">
       {items.map((item, index) => (
-        <li key={item} className="flex gap-3">
+        <li key={index} className="flex gap-3">
           <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-semibold text-brand-600">
             {index + 1}
           </span>
@@ -20,6 +20,9 @@ function NumberedList({ items }) {
 }
 
 export default function About() {
+  const { content } = useContent();
+  const { profile, visi, misi, tujuan, pengurus } = content;
+
   return (
     <Section id="about" tone="mist">
       <SectionHeading
@@ -95,12 +98,12 @@ export default function About() {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {pengurus.map((person, index) => (
-            <Reveal key={person.name} delay={index * 60} className="h-full">
+            <Reveal key={person.id || person.name} delay={index * 60} className="h-full">
               <article className="flex h-full flex-col items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
                 <img
                   src={person.photo}
-                  alt={`Ilustrasi pengurus ${person.name}`}
-                  className="h-20 w-20 rounded-full bg-brand-50 object-contain p-1.5"
+                  alt={`Foto ${person.name}`}
+                  className="h-20 w-20 rounded-full bg-brand-50 object-cover"
                   loading="lazy"
                   decoding="async"
                 />

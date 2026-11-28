@@ -1,7 +1,10 @@
 import lksaProfile from "../assets/img/lksa-profile.jpg";
+import heroImage from "../assets/img/g-1.jpg";
 import g1 from "../assets/img/g-1.jpg";
 import ustad from "../assets/img/muslim.png";
 import ustadzah from "../assets/img/muslimah.png";
+
+export const siteName = "LKSA Muhammadiyah Al-Falah Gunem";
 
 export const nav = [
   { id: "home", label: "Beranda" },
@@ -13,6 +16,19 @@ export const nav = [
 ];
 
 export const navIds = nav.map((item) => item.id);
+
+export const hero = {
+  eyebrow: "Lembaga Kesejahteraan Sosial Anak",
+  title: "LKSA Muhammadiyah",
+  highlight: "Al-Falah",
+  titleSuffix: "Gunem",
+  description:
+    "Lembaga kesejahteraan sosial anak berbasis pesantren di Gunem, Rembang. Kami mendampingi anak yatim, piatu, dan dhuafa agar tumbuh dengan pendidikan, karakter, dan kesehatan yang layak.",
+  location: "Gunem, Rembang, Jawa Tengah",
+  since: "Berdiri 21 Januari 2024",
+  image: heroImage,
+  imageAlt: "Ustadz menyampaikan tausiyah di hadapan anak asuh LKSA Muhammadiyah Al-Falah Gunem",
+};
 
 export const profile = {
   image: lksaProfile,
@@ -41,6 +57,8 @@ export const tujuan = [
   "Meningkatkan sumber pendanaan untuk penyelenggaraan panti.",
   "Meningkatkan kemampuan pengelolaan panti asuhan secara profesional, transparan dan akuntabel serta berpedoman pada standar pelayanan asuhan anak di lembaga kesejahteraan sosial anak.",
 ];
+
+export const pengurusPhotoFallback = ustad;
 
 export const pengurus = [
   { name: "Sudiyono, S.Ag", role: "Ketua LKSA", photo: ustad },
@@ -108,6 +126,8 @@ export const programs = [
   },
 ];
 
+export const dokumentasiImageFallback = g1;
+
 export const documentation = [
   {
     image: g1,
@@ -157,3 +177,26 @@ export const schedule = [
   { day: "Sabtu", hours: "08.00 - 16.00 WIB", open: true },
   { day: "Minggu", hours: "Tutup", open: false },
 ];
+
+export const footerDescription =
+  "Lembaga Kesejahteraan Sosial Anak berbasis pesantren di Gunem, Rembang. Mendampingi anak yatim, piatu, dan dhuafa agar tumbuh mandiri dan berakhlak mulia.";
+
+export function getDefaultContent() {
+  return {
+    siteName,
+    hero,
+    profile,
+    visi,
+    misi,
+    tujuan,
+    stats,
+    highlights,
+    programs,
+    pengurus,
+    documentation,
+    testimonials,
+    contact,
+    schedule,
+    footerDescription,
+  };
+}

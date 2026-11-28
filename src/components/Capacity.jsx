@@ -1,7 +1,10 @@
 import Section from "./ui/Section";
-import { stats } from "../data/site";
+import { useContent } from "../context/ContentContext";
 
 export default function Capacity() {
+  const { content } = useContent();
+  const { stats } = content;
+
   return (
     <Section id="capacity" tone="dark" className="relative overflow-hidden">
       <div
@@ -27,7 +30,7 @@ export default function Capacity() {
         <div className="grid grid-cols-2 gap-4 sm:gap-5">
           {stats.map((item) => (
             <div
-              key={item.label}
+              key={item.id || item.label}
               className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm"
             >
               <p className="text-4xl font-semibold leading-none text-white sm:text-5xl">

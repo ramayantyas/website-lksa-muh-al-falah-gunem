@@ -1,9 +1,12 @@
 import Section from "./ui/Section";
 import SectionHeading from "./ui/SectionHeading";
 import Icon from "./ui/Icon";
-import { documentation } from "../data/site";
+import { useContent } from "../context/ContentContext";
 
 export default function Documentation() {
+  const { content } = useContent();
+  const { documentation } = content;
+
   return (
     <Section id="documentation" tone="mist">
       <SectionHeading
@@ -15,12 +18,12 @@ export default function Documentation() {
       <div className="grid gap-5">
         {documentation.map((item) => (
           <article
-            key={item.title}
+            key={item.id || item.title}
             className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-soft lg:grid lg:grid-cols-2"
           >
             <img
               src={item.image}
-              alt={item.alt}
+              alt={item.alt || item.title}
               className="h-60 w-full object-cover sm:h-72 lg:h-full"
               loading="lazy"
               decoding="async"
