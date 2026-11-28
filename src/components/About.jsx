@@ -1,229 +1,120 @@
-import React from "react";
-import lksaprofile from "../assets/img/lksa-profile.png";
-import ustad from "../assets/img/muslim.png";
-import ustadzah from "../assets/img/muslimah.png";
-import "react-multi-carousel/lib/styles.css";
-import Carousel from "react-multi-carousel";
+import Section from "./ui/Section";
+import SectionHeading from "./ui/SectionHeading";
+import Reveal from "./ui/Reveal";
+import Icon from "./ui/Icon";
+import { profile, visi, misi, tujuan, pengurus } from "../data/site";
 
-function About() {
-  const CustomLeftArrow = ({ onClick }) => {
-    return (
-      <button
-        onClick={onClick}
-        className="absolute left-0 ml-2 top-1/2 transform -translate-y-1/2 bg-[#2487CE] text-white p-2 rounded-full w-8 h-8 flex items-center justify-center opacity-50 hover:opacity-100 transition-opacity duration-300"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-4 w-4"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-        >
-          <path
-            fillRule="evenodd"
-            d="M12.707 14.707a1 1 0 010-1.414L9.414 10l3.293-3.293a1 1 0 10-1.414-1.414l-4 4a1 1 0 000 1.414l4 4a1 1 0 001.414 0z"
-            clipRule="evenodd"
-          />
-        </svg>
-      </button>
-    );
-  };
-
-  const CustomRightArrow = ({ onClick }) => {
-    return (
-      <button
-        onClick={onClick}
-        className="absolute right-0 mr-2 top-1/2 transform -translate-y-1/2 bg-[#2487CE] text-white p-2 rounded-full w-8 h-8 flex items-center justify-center opacity-50 hover:opacity-100 transition-opacity duration-300"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-4 w-4"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-        >
-          <path
-            fillRule="evenodd"
-            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-            clipRule="evenodd"
-          />
-        </svg>
-      </button>
-    );
-  };
-  const responsive = {
-    desktop: {
-      breakpoint: { max: 3000, min: 1024 },
-      items: 3,
-      slidesToSlide: 3, // optional, default to 1.
-    },
-    tablet: {
-      breakpoint: { max: 1024, min: 464 },
-      items: 2,
-      slidesToSlide: 2, // optional, default to 1.
-    },
-    mobile: {
-      breakpoint: { max: 464, min: 0 },
-      items: 1,
-      slidesToSlide: 1, // optional, default to 1.
-    },
-  };
+function NumberedList({ items }) {
   return (
-    <div id="about" className="py-20 lg:mx-[350px] scroll-mt-20">
-      <div className="px-3 mb-10">
-        <h1 className="text-center text-[#124265] font-semibold text-3xl mb-5">
-          TENTANG
-        </h1>
-        <img
-          className="h-44 lg:h-[500px] mx-auto mb-5"
-          src={lksaprofile}
-          alt=""
-        />
-        <p className="text-black text-opacity-80 text-center">
-          <span className="font-semibold">LKSA Muhammadiyah Al-Falah Gunem</span> didirikan pada tanggal 9 Rajab 1445
-          H bertepatan dengan 21 Januari 2024 oleh Pimpinan Daerah Muhammadiyah
-          Rembang, H.M. Anshori, S.Pd, dan tokoh Muhammadiyah lain diantaranya
-          H. Rohmat, Drs. H. Hadi Purwaningsih, Ir. H. Widodo, H. Nur Salim,
-          M.Hum, dan Noer Hasan. LKSA ini menempati gedung yang diberikan oleh
-          PCM Gunem yang berlokasi satu kompleks Perguruan Pendidikan
-          Muhammadiyah Gunem. Adapun tujuan awal pendirian LKSA Muhammadiyah
-          Al-Falah Gunem adalah memberikan pelayanan kepada anak asuh dalam
-          menemukan kedudukan fisik mental dan sosial agar memperoleh kesempatan
-          yang luas, tepat dan memadai bagi perkembangan kepribadiannya.
-        </p>
-      </div>
-
-      <div className="px-3 mb-5">
-        <h2 className="text-[#124265] text-xl font-normal mb-2">Visi</h2>
-        <p className="text-black text-opacity-80">
-          Terwujudnya Panti Asuhan sebagai Lembaga Kesejahteraan Sosial Anak
-          yang berbasis pesantren untuk mencetak kader Muhammadiyah yang
-          memiliki Iman dan Taqwa, menguasai IPTEK, Terampil, Mandiri, dan
-          Berakhlak Mulia.
-        </p>
-      </div>
-
-      <div className="px-3 mb-5">
-        <h2 className="text-[#124265] text-xl font-normal mb-2">Misi</h2>
-        <ol className="list-decimal pl-5 text-black text-opacity-80">
-          <li>
-            Menyelenggarakan Panti Asuhan Muhammadiyah dengan berbasis
-            pesantren.
-          </li>
-          <li>
-            Membekali anak asuh dengan Iman dan Taqwa, IPTEK, keterampilan agar
-            menjadi anak yang sholeh dan mandiri.
-          </li>
-          <li>
-            Memberikan pelayanan asuhan kepada anak asuh sesuai dengan hak-hak
-            anak dan sistem keberlanjutan layanan asuhan.
-          </li>
-        </ol>
-      </div>
-
-      <div className="px-3">
-        <h2 className="text-[#124265] text-xl font-normal mb-2">Tujuan</h2>
-        <ol className="list-decimal pl-5 text-black text-opacity-80">
-          <li>
-            Menumbuh kembangkan potensi anak asuh agar berkembang secara optimal
-            sesuai dengan bakat dan minat masing-masing.
-          </li>
-          <li>
-            Memberikan layanan asuhan anak asuh sesuai dengan hak dan kewajiban
-            anak.
-          </li>
-          <li>
-            Membentuk kader Muhammadiyah yang mempunyai disiplin ilmu tertentu.
-          </li>
-          <li>Meningkatkan sumber pendanaan untuk penyelenggaraan panti.</li>
-          <li>
-            Meningkatkan kemampuan pengelolaan panti asuhan secara profesional,
-            transparan dan akuntabel serta berpedoman pada standar pelayanan
-            asuhan anak di lembaga kesejahteraan sosial anak.
-          </li>
-        </ol>
-      </div>
-      <h2 className="text-[#124265] text-2xl font-semibold pt-10 text-center">PENGURUS LKSA AL-FALAH</h2>
-      <Carousel
-        swipeable={false}
-        draggable={false}
-        showDots={true}
-        responsive={responsive}
-        infinite={true}
-        autoPlaySpeed={1000}
-        keyBoardControl={true}
-        customTransition="all .5"
-        transitionDuration={500}
-        containerClass="carousel-container"
-        dotListClass="custom-dot-list-style"
-        itemClass="carousel-item-padding-40-px"
-        customLeftArrow={<CustomLeftArrow />}
-        customRightArrow={<CustomRightArrow />}
-      >
-        <div className="mx-5 my-5">
-          <div className="bg-[#f6fafd] p-5 rounded-md ps-8 relative text-center">
-            <a href="">
-              <img src={ustad} alt="" className="max-w-[200px] max-h-[200px] object-contain mx-auto" />
-              <h2 className="text-[#124265] text-lg font-semibold">Sudiyono, S.Ag</h2>
-              <p className="text-black text-opacity-80">Ketua LKSA</p>
-            </a>
-          </div>
-        </div>
-        <div className="mx-5 my-5">
-          <div className="bg-[#f6fafd] p-5 rounded-md ps-8 relative text-center">
-            <a href="">
-              <img src={ustad} alt="" className="max-w-[200px] max-h-[200px] object-contain mx-auto" />
-              <h2 className="text-[#124265] text-lg font-semibold">Surya Atmaja Putra</h2>
-              <p className="text-black text-opacity-80">Sekretaris</p>
-            </a>
-          </div>
-        </div>
-        <div className="mx-5 my-5">
-          <div className="bg-[#f6fafd] p-5 rounded-md ps-8 relative text-center">
-            <a href="">
-              <img src={ustadzah} alt="" className="max-w-[200px] max-h-[200px] object-contain mx-auto" />
-              <h2 className="text-[#124265] text-lg font-semibold">Ipmawati</h2>
-              <p className="text-black text-opacity-80">Tata Usaha</p>
-            </a>
-          </div>
-        </div>
-        <div className="mx-5 my-5">
-          <div className="bg-[#f6fafd] p-5 rounded-md ps-8 relative text-center">
-            <a href="">
-              <img src={ustad} alt="" className="max-w-[200px] max-h-[200px] object-contain mx-auto" />
-              <h2 className="text-[#124265] text-lg font-semibold">H. Aji Prakosa</h2>
-              <p className="text-black text-opacity-80">Bendahara</p>
-            </a>
-          </div>
-        </div>
-        <div className="mx-5 my-5">
-          <div className="bg-[#f6fafd] p-5 rounded-md ps-8 relative text-center">
-            <a href="">
-              <img src={ustad} alt="" className="max-w-[200px] max-h-[200px] object-contain mx-auto" />
-              <h2 className="text-[#124265] text-lg font-semibold">M. Wawan, S.Pd</h2>
-              <p className="text-black text-opacity-80">Bidang Pendidikan</p>
-            </a>
-          </div>
-        </div>
-        <div className="mx-5 my-5">
-          <div className="bg-[#f6fafd] p-5 rounded-md ps-8 relative text-center">
-            <a href="">
-              <img src={ustad} alt="" className="max-w-[200px] max-h-[200px] object-contain mx-auto" />
-              <h2 className="text-[#124265] text-lg font-semibold">Dhimas</h2>
-              <p className="text-black text-opacity-80">Bidang Kepengasuhan</p>
-            </a>
-          </div>
-        </div>
-        <div className="mx-5 my-5">
-          <div className="bg-[#f6fafd] p-5 rounded-md ps-8 relative text-center">
-            <a href="">
-              <img src={ustad} alt="" className="max-w-[200px] max-h-[200px] object-contain mx-auto" />
-              <h2 className="text-[#124265] text-lg font-semibold">Wahyu Trisyani</h2>
-              <p className="text-black text-opacity-80">Bidang Pembangunan</p>
-            </a>
-          </div>
-        </div>
-      </Carousel>
-    </div>
+    <ol className="mt-5 space-y-4">
+      {items.map((item, index) => (
+        <li key={item} className="flex gap-3">
+          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-semibold text-brand-600">
+            {index + 1}
+          </span>
+          <p className="text-sm leading-relaxed text-slate-600">{item}</p>
+        </li>
+      ))}
+    </ol>
   );
 }
 
-export default About;
+export default function About() {
+  return (
+    <Section id="about" tone="mist">
+      <SectionHeading
+        eyebrow="Tentang Kami"
+        title="Mengenal LKSA Al-Falah Gunem"
+        description="Lembaga kesejahteraan sosial anak yang tumbuh dari kepedulian warga Muhammadiyah Gunem terhadap masa depan anak yatim, piatu, dan dhuafa."
+      />
+
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-5">
+          <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-soft lg:sticky lg:top-24">
+            <img
+              src={profile.image}
+              alt={profile.alt}
+              className="aspect-[2/1] w-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="border-t border-slate-100 p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-600">
+                Berdiri sejak
+              </p>
+              <p className="mt-1 text-base font-semibold text-ink-800">
+                21 Januari 2024 &middot; 9 Rajab 1445 H
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:col-span-7">
+          <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
+            {profile.summary}
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+            {profile.building}
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+            {profile.purpose}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-12 rounded-3xl border border-brand-200/70 bg-white p-6 shadow-soft sm:p-8">
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+            <Icon name="graduation" className="h-5 w-5" />
+          </span>
+          <h3 className="text-lg font-semibold text-ink-800">Visi</h3>
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">{visi}</p>
+      </div>
+
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft sm:p-8">
+          <h3 className="text-lg font-semibold text-ink-800">Misi</h3>
+          <NumberedList items={misi} />
+        </div>
+        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft sm:p-8">
+          <h3 className="text-lg font-semibold text-ink-800">Tujuan</h3>
+          <NumberedList items={tujuan} />
+        </div>
+      </div>
+
+      <div className="mt-16">
+        <div className="mb-8 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">
+            Struktur
+          </p>
+          <h3 className="mt-3 text-2xl font-semibold tracking-tight text-ink-800 sm:text-3xl">
+            Pengurus LKSA Al-Falah
+          </h3>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {pengurus.map((person, index) => (
+            <Reveal key={person.name} delay={index * 60} className="h-full">
+              <article className="flex h-full flex-col items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
+                <img
+                  src={person.photo}
+                  alt={`Ilustrasi pengurus ${person.name}`}
+                  className="h-20 w-20 rounded-full bg-brand-50 object-contain p-1.5"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <h4 className="text-sm font-semibold leading-snug text-ink-800">
+                    {person.name}
+                  </h4>
+                  <p className="mt-1 text-xs text-slate-500">{person.role}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+}

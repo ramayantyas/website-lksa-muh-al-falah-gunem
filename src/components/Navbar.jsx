@@ -1,139 +1,155 @@
-import React, { useState } from "react";
-import lksa from "../assets/img/lksa-logo-ls.png";
+import { useEffect, useState } from "react";
+import mark from "../assets/img/lksa-logo.png";
 import Button from "./Button";
+import Icon from "./ui/Icon";
+import useActiveSection from "../hooks/useActiveSection";
+import { nav, navIds } from "../data/site";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const active = useActiveSection(navIds);
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const handleSetActiveSection = (section) => {
-    setActiveSection(section);
-  };
+  useEffect(() => {
+    if (!open) return;
+
+    const onKey = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <div className="h-20 flex justify-between items-center px-3 w-full fixed z-10 bg-white backdrop-blur-md bg-opacity-50 shadow-sm lg:px-72">
-      <a href="">
-        <img src={lksa} alt="" className="h-20 lg:h-24" />
-      </a>
-      <div className="flex items-center gap-3">
-        <div className="hidden lg:flex gap-8">
-          <a
-            href="#home"
-            onClick={() => handleSetActiveSection("home")}
-            className={`${activeSection === "home" ? "text-[#2487ce]" : ""}`}
-          >
-            Beranda
-          </a>
-          <a
-            href="#about"
-            onClick={() => handleSetActiveSection("about")}
-            className={`${activeSection === "about" ? "text-[#2487ce]" : ""}`}
-          >
-            Tentang
-          </a>
-          <a
-            href="#comment"
-            onClick={() => handleSetActiveSection("comment")}
-            className={`${activeSection === "comment" ? "text-[#2487ce]" : ""}`}
-          >
-            Pendapat
-          </a>
-          <a
-            href="#program"
-            onClick={() => handleSetActiveSection("program")}
-            className={`${activeSection === "program" ? "text-[#2487ce]" : ""}`}
-          >
-            Program
-          </a>
-          <a
-            href="#documentation"
-            onClick={() => handleSetActiveSection("documentation")}
-            className={`${
-              activeSection === "documentation" ? "text-[#2487ce]" : ""
-            } mr-6`}
-          >
-            Dokumentasi
-          </a>
-        </div>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled || open
+          ? "border-b border-slate-200/70 bg-white/90 backdrop-blur"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <a
-          href="#contact"
-          onClick={() => handleSetActiveSection("contact")}
+          href="#home"
+          className="flex shrink-0 items-center gap-2.5"
+          aria-label="LKSA Muhammadiyah Al-Falah Gunem, kembali ke beranda"
         >
-          <Button>Hubungi Kami</Button>
+          <img src={mark} alt="" className="h-9 w-9" />
+          <span className="hidden text-sm font-semibold leading-tight text-ink-800 sm:block">
+            LKSA <span className="text-brand-600">Al-Falah</span> Gunem
+          </span>
         </a>
-        <div className="relative lg:hidden">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            className="h-7 cursor-pointer"
-            onClick={toggleMenu}
-          >
-            <path
-              stroke="#000"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M4 6h16M4 12h16M4 18h16"
-            />
-          </svg>
-          {isOpen && (
-            <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 z-20">
-              <a
-                href="#home"
-                onClick={() => handleSetActiveSection("home")}
-                className={`block px-4 py-2 text-gray-700 hover:bg-gray-100 ${
-                  activeSection === "home" ? "text-[#2487ce]" : ""
-                }`}
-              >
-                Beranda
-              </a>
-              <a
-                href="#about"
-                onClick={() => handleSetActiveSection("about")}
-                className={`block px-4 py-2 text-gray-700 hover:bg-gray-100 ${
-                  activeSection === "about" ? "text-[#2487ce]" : ""
-                }`}
-              >
-                Tentang
-              </a>
-              <a
-                href="#comment"
-                onClick={() => handleSetActiveSection("comment")}
-                className={`block px-4 py-2 text-gray-700 hover:bg-gray-100 ${
-                  activeSection === "comment" ? "text-[#2487ce]" : ""
-                }`}
-              >
-                Pendapat
-              </a>
-              <a
-                href="#program"
-                onClick={() => handleSetActiveSection("program")}
-                className={`block px-4 py-2 text-gray-700 hover:bg-gray-100 ${
-                  activeSection === "program" ? "text-[#2487ce]" : ""
-                }`}
-              >
-                Program
-              </a>
-              <a
-                href="#documentation"
-                onClick={() => handleSetActiveSection("documentation")}
-                className={`block px-4 py-2 text-gray-700 hover:bg-gray-100 ${
-                  activeSection === "documentation" ? "text-[#2487ce]" : ""
-                }`}
-              >
-                Dokumentasi
-              </a>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-};
 
-export default Navbar;
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
+          {nav.map((item) => {
+            const isActive = active === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                aria-current={isActive ? "true" : undefined}
+                className={`rounded-full px-3 py-2 text-sm font-medium transition ${
+                  isActive
+                    ? "bg-brand-50 text-brand-600"
+                    : "text-slate-600 hover:text-ink-800"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="hidden shrink-0 lg:block">
+          <Button href="#contact" size="sm">
+            Hubungi Kami
+          </Button>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Buka menu navigasi"
+          aria-expanded={open}
+          aria-controls="menu-mobile"
+          className="shrink-0 rounded-full p-2 text-ink-800 transition hover:bg-brand-50 lg:hidden"
+        >
+          <Icon name="menu" className="h-6 w-6" />
+        </button>
+      </div>
+
+      {open ? (
+        <div id="menu-mobile" className="fixed inset-0 z-50 lg:hidden">
+          <button
+            type="button"
+            aria-label="Tutup menu navigasi"
+            onClick={() => setOpen(false)}
+            className="absolute inset-0 h-full w-full cursor-default bg-ink-800/40 backdrop-blur-sm"
+          />
+          <div className="absolute inset-y-0 right-0 flex w-[85%] max-w-sm flex-col bg-white p-5 shadow-lift">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <img src={mark} alt="" className="h-9 w-9" />
+                <span className="text-sm font-semibold leading-tight text-ink-800">
+                  LKSA <span className="text-brand-600">Al-Falah</span> Gunem
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Tutup menu navigasi"
+                className="rounded-full p-2 text-slate-500 transition hover:bg-slate-100"
+              >
+                <Icon name="close" className="h-5 w-5" />
+              </button>
+            </div>
+
+            <nav className="mt-8 flex flex-col gap-1" aria-label="Navigasi seluler">
+              {nav.map((item) => {
+                const isActive = active === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={() => setOpen(false)}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`rounded-xl px-4 py-3 text-base font-medium transition ${
+                      isActive
+                        ? "bg-brand-50 text-brand-600"
+                        : "text-slate-700 hover:bg-slate-50"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </nav>
+
+            <div className="mt-auto pt-6">
+              <Button
+                href="#contact"
+                className="w-full"
+                onClick={() => setOpen(false)}
+              >
+                Hubungi Kami
+              </Button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </header>
+  );
+}
